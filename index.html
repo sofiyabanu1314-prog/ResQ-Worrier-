@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResQ Warrior | Emergency Response & Rescue Platform</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --accent: #0284c7;
+      --success: #15803d;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.72rem 1.3rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .hero {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 3rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.2rem);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .status-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.4rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .sos-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(2, 132, 199, 0.25);
+      border-color: var(--accent);
+    }
+
+    .log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .alert-log {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      min-height: 290px;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+
+    .alert-item {
+      padding: 0.85rem;
+      border-left: 4px solid var(--primary);
+      background: #fef2f2;
+      border-radius: 0.45rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .alert-item.resolved {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .alert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: var(--primary-dark);
+    }
+
+    .alert-item.resolved .pill {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .alert-actions {
+      margin-top: 0.55rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .sos-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#" class="brand">ResQ <span>Warrior</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#sos">SOS Dispatch</a></li>
+        <li><a href="#helplines">Helplines</a></li>
+      </ul>
+      <a href="#sos" class="btn">Trigger SOS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">Emergency Response & Rescue Coordination</span>
+        <h1>Fast Action When Every Second Counts</h1>
+        <p>
+          ResQ Warrior helps coordinate emergency alerts, capture live location details,
+          triage urgent incidents, and keep rescue dispatchers organized during field response.
+        </p>
+        <div class="hero-actions">
+          <a href="#sos" class="btn">Report Emergency</a>
+          <a href="#features" class="btn btn-outline">Explore Capabilities</a>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <h2>Response Readiness Overview</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <strong id="activeCount">0</strong>
+            <span>Active Alerts</span>
+          </div>
+          <div class="stat">
+            <strong id="resolvedCount">0</strong>
+            <span>Resolved Alerts</span>
+          </div>
+          <div class="stat">
+            <strong>Live GPS</strong>
+            <span>Coordinate Support</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>Triage Workflow</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Core Capabilities</h2>
+      <p class="section-sub">Built for rapid incident intake, clear priority triage, and live field tracking.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Instant SOS Dispatch</h3>
+          <p>Log emergency category, priority level, reporter contact, and landmark details in seconds.</p>
+        </div>
+        <div class="card">
+          <h3>GPS Coordinate Capture</h3>
+          <p>Automatically retrieve latitude and longitude using browser geolocation when available.</p>
+        </div>
+        <div class="card">
+          <h3>Dispatch Status & History</h3>
+          <p>Mark alerts as resolved, clear resolved logs, and persist dispatch records locally in the browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sos">
+      <h2 class="section-title">Emergency SOS Dispatch Console</h2>
+      <p class="section-sub">Submit an emergency alert with location or GPS coordinates and manage active dispatch items.</p>
+      <div class="sos-box">
+        <form id="sosForm">
+          <label for="callerName">Name / Reporter</label>
+          <input id="callerName" type="text" placeholder="Enter reporter name" required />
+
+          <label for="incidentType">Emergency Type</label>
+          <select id="incidentType">
+            <option value="Medical Emergency">Medical Emergency</option>
+            <option value="Flood / Waterlogging">Flood / Waterlogging</option>
+            <option value="Fire / Hazard">Fire / Hazard</option>
+            <option value="Stranded / Rescue Needed">Stranded / Rescue Needed</option>
+          </select>
+
+          <label for="severity">Priority Level</label>
+          <select id="severity">
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Moderate">Moderate</option>
+          </select>
+
+          <label for="locationText">Location / Landmark or GPS</label>
+          <input id="locationText" type="text" placeholder="Street, area, landmark, or GPS coordinates" required />
+
+          <label for="notes">Situation Details</label>
+          <textarea id="notes" rows="3" placeholder="People affected, hazards, road access, or assistance needed..."></textarea>
+
+          <div class="hero-actions">
+            <button type="submit" class="btn">Dispatch Alert</button>
+            <button type="button" id="gpsBtn" class="btn btn-outline">Use GPS Location</button>
+          </div>
+        </form>
+
+        <div>
+          <div class="log-header">
+            <h3>Dispatch Log</h3>
+            <button type="button" id="clearResolvedBtn" class="btn btn-outline btn-sm">Clear Resolved</button>
+          </div>
+          <div id="alertLog" class="alert-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="helplines">
+      <h2 class="section-title">Key Emergency Contacts</h2>
+      <p class="section-sub">In a real emergency, always call official emergency services directly.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Unified Emergency</h3>
+          <p>Call <strong>112</strong> for immediate police, fire, and emergency response assistance.</p>
+        </div>
+        <div class="card">
+          <h3>Ambulance & Medical</h3>
+          <p>Call <strong>108</strong> for urgent medical and ambulance dispatch support.</p>
+        </div>
+        <div class="card">
+          <h3>Disaster Management</h3>
+          <p>Call <strong>1077</strong> for district emergency and disaster control room coordination.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>ResQ Warrior — Emergency Response & Rescue Coordination Web Application</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "resq_warrior_alerts_v1";
+    const sosForm = document.getElementById("sosForm");
+    const alertLog = document.getElementById("alertLog");
+    const gpsBtn = document.getElementById("gpsBtn");
+    const clearResolvedBtn = document.getElementById("clearResolvedBtn");
+    const locationInput = document.getElementById("locationText");
+    const activeCountEl = document.getElementById("activeCount");
+    const resolvedCountEl = document.getElementById("resolvedCount");
+
+    let alerts = loadAlerts();
+
+    function loadAlerts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAlerts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(alerts));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderAlerts() {
+      const activeCount = alerts.filter((a) => !a.resolved).length;
+      const resolvedCount = alerts.filter((a) => a.resolved).length;
+      activeCountEl.textContent = String(activeCount);
+      resolvedCountEl.textContent = String(resolvedCount);
+
+      if (alerts.length === 0) {
+        alertLog.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">No alerts logged yet. Submit the form to test an SOS dispatch.</p>`;
+        return;
+      }
+
+      alertLog.innerHTML = alerts
+        .map(
+          (item) => `
+          <div class="alert-item ${item.resolved ? "resolved" : ""}" data-id="${escapeHtml(item.id)}">
+            <div class="alert-top">
+              <strong>[${escapeHtml(item.time)}] ${escapeHtml(item.type)}</strong>
+              <span class="pill">${item.resolved ? "Resolved" : escapeHtml(item.severity)}</span>
+            </div>
+            <div><strong>Reporter:</strong> ${escapeHtml(item.name)}</div>
+            <div><strong>Location:</strong> ${escapeHtml(item.location)}</div>
+            ${item.notes ? `<div><strong>Details:</strong> ${escapeHtml(item.notes)}</div>` : ""}
+            <div class="alert-actions">
+              <button type="button" class="btn btn-outline btn-sm toggle-resolve">${item.resolved ? "Reopen" : "Mark Resolved"}</button>
+              <button type="button" class="btn btn-outline btn-sm delete-alert">Delete</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    gpsBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported by this browser.");
+        return;
+      }
+      gpsBtn.disabled = true;
+      gpsBtn.textContent = "Fetching GPS...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          locationInput.value = `Lat ${latitude.toFixed(5)}, Lng ${longitude.toFixed(5)}`;
+          gpsBtn.disabled = false;
+          gpsBtn.textContent = "Use GPS Location";
+        },
+        () => {
+          alert("Unable to fetch location. Please enter it manually.");
+          gpsBtn.disabled = false;
+          gpsBtn.textContent = "Use GPS Location";
+        }
+      );
+    });
+
+    sosForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("callerName").value.trim();
+      const type = document.getElementById("incidentType").value;
+      const severity = document.getElementById("severity").value;
+      const location = locationInput.value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!name || !location) return;
+
+      const newAlert = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+        name,
+        type,
+        severity,
+        location,
+        notes,
+        resolved: false
+      };
+
+      alerts.unshift(newAlert);
+      saveAlerts();
+      renderAlerts();
+      sosForm.reset();
+    });
+
+    alertLog.addEventListener("click", (e) => {
+      const card = e.target.closest(".alert-item");
+      if (!card) return;
+      const id = card.getAttribute("data-id");
+
+      if (e.target.classList.contains("toggle-resolve")) {
+        alerts = alerts.map((a) => (a.id === id ? { ...a, resolved: !a.resolved } : a));
+        saveAlerts();
+        renderAlerts();
+      } else if (e.target.classList.contains("delete-alert")) {
+        alerts = alerts.filter((a) => a.id !== id);
+        saveAlerts();
+        renderAlerts();
+      }
+    });
+
+    clearResolvedBtn.addEventListener("click", () => {
+      alerts = alerts.filter((a) => !a.resolved);
+      saveAlerts();
+      renderAlerts();
+    });
+
+    renderAlerts();
+  </script>
+</body>
+</html>
